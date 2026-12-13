@@ -39,6 +39,7 @@
   /* Measure — prose fills the container. Long lines are made readable with
      size and leading, not by capping the column. */
   --maxw: 1080px;
+  --gutter: 32px;
 
   /* Type */
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -98,17 +99,17 @@ footer {
 .container {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--gutter);
 }
 
 main.container {
-  padding-top: 56px;
+  padding-top: 40px;
   padding-bottom: 96px;
 }
 
 @media (max-width: 700px) {
-  .container {
-    padding: 0 20px;
+  :root {
+    --gutter: 20px;
   }
 
   main.container {
@@ -138,7 +139,7 @@ header.container {
 }
 
 header.container > * {
-  max-width: var(--maxw);
+  max-width: calc(var(--maxw) - 2 * var(--gutter));
   margin-inline: auto;
 }
 
@@ -149,7 +150,7 @@ header h1 {
   letter-spacing: 0.2em;
   text-transform: none;
   color: var(--muted);
-  margin: 0 0 14px;
+  margin-block: 0 14px;
 }
 
 header h1 a {
@@ -181,6 +182,9 @@ nav ul {
   align-items: center;
   gap: 4px;
 }
+
+/* Align the menu text with the page, keeping the clickable padding. */
+header nav ul { margin-inline: -12px; }
 
 nav a,
 .lang-btn {
@@ -239,7 +243,8 @@ nav a[aria-current="page"],
 }
 
 @media (max-width: 700px) {
-  nav ul {
+  header nav ul {
+    margin-inline: -9px;
     gap: 2px;
   }
 
@@ -937,7 +942,7 @@ html[lang^="ko"] main h2 {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: clamp(28px, 4vw, 40px);
+  margin-bottom: clamp(24px, 3vw, 32px);
 }
 .works-heading h2 { margin: 0; }
 .works-heading a { font-size: .94rem; line-height: 1.4; }
@@ -949,7 +954,7 @@ html[lang^="ko"] main h2 {
     scroll-margin-top: 1.5rem;
   }
 }
-#statement-title { margin: 0 0 20px; }
+#statement-title { margin: 0 0 18px; }
 #artist-statement > p {
   margin: 0;
   font-size: clamp(1rem, 1.65vw, 1.125rem);
