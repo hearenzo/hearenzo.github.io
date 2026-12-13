@@ -179,7 +179,7 @@
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title,
-      artist: 'Myungseok Oh',
+      artist: 'Oh, Myungseok',
       album: 'hearenzo.github.io',
       artwork: [{ src: '/assets/img/og.png', sizes: '1200x630', type: 'image/png' }]
     });

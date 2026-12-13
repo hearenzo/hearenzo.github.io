@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Myungseok Oh — dark design system
+   Oh, Myungseok — dark design system
    The landing page is a black, monospaced, audio-reactive canvas. Everything
    below carries that language into the document pages: pure black ground,
    hairline structure, IBM Plex, and colour reserved for the work itself.
@@ -147,7 +147,7 @@ header h1 {
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--muted);
   margin: 0 0 14px;
 }
@@ -772,7 +772,7 @@ main.container > p > a[href$="/works/"] {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--dim);
   padding: 32px;
   border-top: 1px solid var(--line-soft);
@@ -925,3 +925,21 @@ html[lang^="ko"] main h2 {
     filter: none;
   }
 }
+
+/* Artist statement and linked reading notes */
+#artist-statement, .reading-notes li, .note-ref, #projects { scroll-margin-top: 2rem; }
+#artist-statement { max-width: 69ch; }
+#artist-statement sup { line-height: 0; font-size: .74em; }
+#artist-statement sup a { font-family: var(--mono); white-space: nowrap; }
+.reading-notes {
+  padding: 1.25rem 0 0 1.25rem;
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: .85em;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.reading-notes li { margin-bottom: .55rem; padding-left: .35rem; }
+.reading-notes li:target, .note-ref:target { color: var(--fg-strong); }
+.reading-notes a { overflow-wrap: anywhere; }
+#artist-statement + #projects { margin-top: 4rem; }

@@ -1,6 +1,6 @@
-Myungseok Oh (hearenzo.github.io)
+Oh, Myungseok (hearenzo.github.io)
 
-Official website of Myungseok Oh (오명석), sound artist and artistic researcher based in Seoul.
+Official website of Oh, Myungseok (오명석), sound artist and artistic researcher based in Seoul.
 
 Current
 - The Reciting Machine (읊는 기계), sound installation, 2026.
@@ -15,6 +15,10 @@ Recent
 
 Canonical site
 - https://hearenzo.github.io/
+
+Artist statement
+- https://hearenzo.github.io/works/#artist-statement
+- https://hearenzo.github.io/ko/works/#artist-statement
 
 Primary pages (EN)
 - https://hearenzo.github.io/news/

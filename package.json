@@ -1,7 +1,7 @@
 {
   "name": "hearenzo.github.io",
   "version": "1.0.0",
-  "description": "Static site for Myungseok Oh.",
+  "description": "Static site for Oh, Myungseok.",
   "private": true,
   "scripts": {
     "build:css": "node scripts/minify-css.js",

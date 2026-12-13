@@ -1,6 +1,6 @@
 # hearenzo.github.io
 
-Welcome to the online home of Myungseok Oh. This website gathers my artistic projects, research interests, and ways to stay in touch in one place. It is designed as a living portfolio that evolves with new performances and collaborations.
+Welcome to the online home of Oh, Myungseok. This website gathers my artistic projects, research interests, and ways to stay in touch in one place. It is designed as a living portfolio that evolves with new performances and collaborations.
 
 ## What you will find
 

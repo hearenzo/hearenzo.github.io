@@ -24,7 +24,7 @@
   <circle cx="600" cy="315" r="1.5" fill="#000000" opacity="0.4"/>
   
   <!-- Name - clean, minimal typography -->
-  <text x="600" y="310" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', Arial, sans-serif" font-size="48" font-weight="400" text-anchor="middle" fill="#000000" letter-spacing="0.01em">Myungseok Oh</text>
+  <text x="600" y="310" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', Arial, sans-serif" font-size="48" font-weight="400" text-anchor="middle" fill="#000000" letter-spacing="0.01em">Oh, Myungseok</text>
   
   <!-- Subtitle - extremely minimal -->
   <text x="600" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#666666" letter-spacing="0.25em">SOUND ARTIST · RESEARCHER</text>
