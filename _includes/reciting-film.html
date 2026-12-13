@@ -1,0 +1,23 @@
+{% assign film_id = 'kM9rqMgWcpc' %}
+{% if page.lang == 'ko' %}
+  {% assign film_label = '읊는 기계 기록 영상 재생' %}
+  {% assign film_caption = '기록 영상 · 3분 · 4K · 영어 자막' %}
+  {% assign view_label = '설치 전경' %}
+{% else %}
+  {% assign film_label = 'Play The Reciting Machine installation film' %}
+  {% assign film_caption = 'Installation film · 3 min · 4K · English subtitles' %}
+  {% assign view_label = 'Installation view' %}
+{% endif %}
+<link rel="stylesheet" href="/assets/reciting/film.css">
+<figure id="film" class="reciting-film" data-video="{{ film_id }}">
+  <a class="film-poster" href="https://youtu.be/{{ film_id }}" aria-label="{{ film_label }}" rel="nofollow">
+    <img src="/assets/img/works/reciting-machine-2026/installation-daylight-20.jpg" alt="{{ page.image_alt | escape }}" width="5472" height="3078" decoding="async" fetchpriority="high">
+    <span aria-hidden="true"><svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor"><path d="M2 1v14l12-7z"/></svg> {% if page.lang == 'ko' %}기록 영상{% else %}Play film{% endif %} · 3:00</span>
+  </a>
+  <figcaption>
+    <span>{{ film_caption }}</span>
+    <span><a href="https://youtu.be/{{ film_id }}" target="_blank" rel="noopener nofollow">YouTube ↗</a>
+    <a href="/assets/img/works/reciting-machine-2026/installation-daylight-20.jpg">{{ view_label }} ↗</a></span>
+  </figcaption>
+</figure>
+<script defer src="/assets/reciting/film.js"></script>

@@ -1,0 +1,47 @@
+.reciting-film {
+  margin: 28px 0 32px;
+  scroll-margin-top: 1rem;
+}
+.mast + main .reciting-film { margin: 0; }
+.mast + main .reciting-film figcaption { padding-inline: clamp(18px, 4vw, 40px); }
+.reciting-film .film-poster,
+.reciting-film iframe,
+.reciting-film img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.reciting-film .film-poster { position: relative; background: #111; }
+.reciting-film .film-poster span {
+  position: absolute;
+  left: clamp(12px, 2vw, 20px);
+  top: clamp(12px, 2vw, 20px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  color: #fff;
+  background: rgba(13,13,13,.82);
+  border-radius: 24px;
+  font: 500 14px/1.4 var(--sans, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+.reciting-film .film-poster:is(:hover, :focus-visible) span { background: #000; }
+.reciting-film figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  font: 400 13px/1.6 var(--sans, sans-serif);
+  color: var(--muted, var(--dim, #555));
+}
+.reciting-film figcaption a { color: inherit; border: 0; text-decoration: underline; text-underline-offset: .22em; }
+.reciting-film figcaption a + a { margin-left: 12px; }
+.source-credit + .row-link { margin-top: .8rem; }
+@media (max-width: 520px) {
+  .reciting-film .film-poster span { font-size: 12px; padding: 7px 10px; gap: 6px; }
+  .reciting-film .film-poster svg { width: 11px; height: 12px; }
+}
