@@ -1,15 +1,32 @@
-// A visitor can alternate recordings without two sources playing at once.
+// Keep the embedded film and the listening examples from playing over each other.
+let filmPlayer;
+function pauseRecordings(except) {
+  document.querySelectorAll('audio, video').forEach((media) => {
+    if (media !== except) media.pause();
+  });
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  new YT.Player('film-player', {
+    events: {
+      onReady: ({ target }) => { filmPlayer = target; },
+      onStateChange: ({ data }) => {
+        if (data === YT.PlayerState.PLAYING) pauseRecordings();
+      }
+    }
+  });
+};
+
 document.addEventListener('play', (event) => {
   if (!(event.target instanceof HTMLMediaElement)) return;
-  document.querySelectorAll('audio, video').forEach((media) => {
-    if (media !== event.target) media.pause();
-  });
+  filmPlayer?.pauseVideo();
+  pauseRecordings(event.target);
 }, true);
 
-// Pause the listening examples before opening the film in a separate tab.
 document.querySelectorAll('[data-film-link]').forEach(link => {
   link.addEventListener('click', () => {
-    document.querySelectorAll('audio, video').forEach(media => media.pause());
+    filmPlayer?.pauseVideo();
+    pauseRecordings();
   });
 });
 
