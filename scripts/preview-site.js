@@ -113,7 +113,7 @@ function walk(dir, callback) {
   }
 }
 
-async function renderHtmlFile(sourcePath, relativePath) {
+async function renderHtmlFile(sourcePath, relativePath, site) {
   const raw = fs.readFileSync(sourcePath, 'utf8');
   const frontMatter = parseFrontMatter(raw);
 
@@ -126,7 +126,7 @@ async function renderHtmlFile(sourcePath, relativePath) {
     url: toPageUrl(relativePath)
   };
 
-  const content = await liquid.parseAndRender(frontMatter.content, { page });
+  const content = await liquid.parseAndRender(frontMatter.content, { page, site });
 
   if (!page.layout) {
     return content;
@@ -134,7 +134,7 @@ async function renderHtmlFile(sourcePath, relativePath) {
 
   const layoutPath = path.join(layoutDir, `${page.layout}.html`);
   const layoutSource = fs.readFileSync(layoutPath, 'utf8');
-  return liquid.parseAndRender(layoutSource, { page, content });
+  return liquid.parseAndRender(layoutSource, { page, site, content });
 }
 
 async function buildPreview() {
@@ -142,6 +142,14 @@ async function buildPreview() {
   fs.mkdirSync(outDir, { recursive: true });
 
   const htmlFiles = [];
+  // Mirror Jekyll's site.data for JSON files when rendering shared includes.
+  const data = {};
+  const dataDir = path.join(root, '_data');
+  for (const file of fs.readdirSync(dataDir)) {
+    if (file.endsWith('.json')) {
+      data[path.basename(file, '.json')] = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8'));
+    }
+  }
 
   walk(root, (sourcePath, relativePath) => {
     const outputPath = path.join(outDir, relativePath);
@@ -153,7 +161,7 @@ async function buildPreview() {
   });
 
   for (const [sourcePath, relativePath, outputPath] of htmlFiles) {
-    const rendered = await renderHtmlFile(sourcePath, relativePath);
+    const rendered = await renderHtmlFile(sourcePath, relativePath, { data });
     ensureDir(outputPath);
     fs.writeFileSync(outputPath, rendered);
   }

@@ -1,0 +1,27 @@
+{% assign language = page.lang | default: "en" %}
+{% if page.press_style == "compact" %}
+  <div class="press-links">
+    <span class="meta">{% if language == "ko" %}관련 보도{% else %}PRESS{% endif %}</span>
+        </span>
+    {% for article in site.data.reciting_press %}
+      {% assign entry = article[language] %}
+      <a href="{{ article.url | escape }}" hreflang="{{ article.lang }}" target="_blank" rel="noopener noreferrer" title="{{ entry.title | escape }}">{{ entry.outlet }}&nbsp;↗</a>
+    {% endfor %}
+  </div>
+{% else %}
+  <ul class="list press-list">
+    {% for article in site.data.reciting_press %}
+      {% assign entry = article[language] %}
+      <li>
+        {% if page.press_style == "featured" and entry.quote %}
+          <em class="press-quote">“{{ entry.quote }}”</em>
+        {% endif %}
+        <a href="{{ article.url | escape }}" hreflang="{{ article.lang }}" target="_blank" rel="noopener noreferrer"{% if language == "en" and article.lang == "ko" %} title="{{ article.ko.title | escape }}"{% endif %}>{{ entry.title | escape }}&nbsp;↗</a>
+        <span class="meta">
+          <span>{{ entry.author }} · <cite>{{ entry.outlet }}</cite></span>
+          <span><time datetime="{{ article.date }}">{{ entry.date }}</time>{% if language == "en" and article.lang == "ko" %} · in&nbsp;Korean{% elsif language == "ko" and article.lang == "en" and entry.outlet == "GameScenes" %} · 영문{% endif %}</span>
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

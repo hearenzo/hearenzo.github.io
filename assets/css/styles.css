@@ -440,6 +440,58 @@ hr {
   border-bottom-color: var(--line-strong);
 }
 
+/* Coverage of The Reciting Machine */
+.press-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.press-links a {
+  word-break: keep-all;
+}
+
+@media (max-width: 600px) {
+  .press-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    justify-items: start;
+    font-size: 14px;
+  }
+
+  .press-links .meta {
+    grid-column: 1 / -1;
+  }
+}
+
+.press-list {
+  margin-bottom: 24px;
+}
+
+.press-list li {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.press-list time {
+  white-space: nowrap;
+}
+
+.press-list .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 1.5em;
+  margin: 5px 0 0;
+  letter-spacing: .03em;
+}
+
+.press-list .press-quote {
+  display: block;
+  margin-bottom: 6px;
+}
+
 /* Nested detail under a list row — used for work done inside a role, so the
    items read as part of that job rather than as standalone credits. */
 .sublist {
