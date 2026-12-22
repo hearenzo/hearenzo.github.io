@@ -23,7 +23,7 @@ document.addEventListener('play', (event) => {
   pauseRecordings(event.target);
 }, true);
 
-document.querySelectorAll('[data-film-link]').forEach(link => {
+document.querySelectorAll('[data-film-link], [data-full-link]').forEach(link => {
   link.addEventListener('click', () => {
     filmPlayer?.pauseVideo();
     pauseRecordings();
@@ -31,7 +31,7 @@ document.querySelectorAll('[data-film-link]').forEach(link => {
 });
 
 function keepSectionAcrossLanguages() {
-  const section = ['#listen', '#archive'].includes(location.hash) ? location.hash : '';
+  const section = ['#listen', '#cut-0', '#cut-1', '#full-version', '#archive'].includes(location.hash) ? location.hash : '';
   for (const link of document.querySelectorAll('.mast [hreflang]')) link.hash = section;
 }
 keepSectionAcrossLanguages();
