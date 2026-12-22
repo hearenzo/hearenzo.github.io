@@ -1,5 +1,5 @@
 .reciting-film {
-  margin: 28px 0 32px;
+  margin: 28px 0 18px;
   scroll-margin-top: 1rem;
 }
 .mast + main .reciting-film { margin: 0; }
@@ -23,3 +23,9 @@
 .reciting-film figcaption a { color: inherit; border: 0; text-decoration: underline; text-underline-offset: .22em; }
 .reciting-film .film-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .source-credit + .row-link { margin-top: .8rem; }
+
+.work-track { margin-bottom: 32px; scroll-margin-top: 12rem; }
+.work-track iframe { display: block; width: 100%; border: 0; }
+@media (max-width: 700px) {
+  .work-track { scroll-margin-top: 5rem; }
+}

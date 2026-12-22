@@ -1,11 +1,14 @@
 {% assign recording = site.data.reciting_audio %}
 {% assign track_key = recording.url | split: '/' | last %}
-{% if page.layout == 'reciting-guide' %}
-  {% assign player_options = 'visual=false&amp;color=%231d1c19&amp;show_artwork=false' %}
-  {% assign player_height = 166 %}
-{% else %}
+{% if page.url contains '/recordings/' %}
   {% assign player_options = 'visual=true&amp;color=%23ededed' %}
   {% assign player_height = 300 %}
+{% else %}
+  {% assign player_options = 'visual=false&amp;color=%231d1c19' %}
+  {% if page.layout == 'reciting-guide' %}
+    {% assign player_options = player_options | append: '&amp;show_artwork=false' %}
+  {% endif %}
+  {% assign player_height = 166 %}
 {% endif %}
 <iframe id="full-player" width="100%" height="{{ player_height }}" loading="lazy" allow="autoplay; encrypted-media"
   title="{% if page.lang == 'ko' %}읊는 기계 전곡 재생{% else %}Play The Reciting Machine in full{% endif %}"

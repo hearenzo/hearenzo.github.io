@@ -16,10 +16,10 @@
   {% assign listen_label = 'Listen to excerpts' %}
   {% assign view_label = 'Installation view' %}
 {% endif %}
-<link rel="stylesheet" href="/assets/reciting/film.css?v=20261215-2">
+<link rel="stylesheet" href="/assets/reciting/film.css?v=20261223-3">
 <figure id="film" class="reciting-film">
   <iframe id="film-player" loading="lazy" width="560" height="315"
-    src="https://www.youtube.com/embed/{{ film_id }}{% if page.layout == 'reciting-guide' %}?enablejsapi=1{% if site.url %}&amp;origin={{ site.url | url_encode }}{% endif %}{% endif %}"
+    src="https://www.youtube.com/embed/{{ film_id }}?enablejsapi=1{% if site.url %}&amp;origin={{ site.url | url_encode }}{% endif %}"
     title="{{ film_title }}" referrerpolicy="strict-origin-when-cross-origin"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen></iframe>
@@ -29,9 +29,17 @@
       <a data-film-link href="https://www.youtube.com/watch?v={{ film_id }}" target="_blank" rel="noopener nofollow" aria-label="{{ film_accessible }}">YouTube ↗</a>
       {% unless page.layout == 'reciting-guide' %}
         <a href="{{ guide_url }}#listen">{{ listen_label }} →</a>
-        <a href="{{ guide_url }}#full-version">{{ full_label }} →</a>
+        <a href="#full-version" data-play-full>{{ full_label }} · 8:34 ↓</a>
       {% endunless %}
       <a href="/assets/img/works/reciting-machine-2026/installation-daylight-20.jpg">{{ view_label }} ↗</a>
     </span>
   </figcaption>
 </figure>
+{% unless page.layout == 'reciting-guide' %}
+  <div class="work-track" id="full-version">
+    {% include reciting-player.html %}
+  </div>
+{% endunless %}
+<script defer src="https://w.soundcloud.com/player/api.js"></script>
+<script defer src="/assets/reciting/guide.js?v=20261223-3"></script>
+<script defer src="https://www.youtube.com/iframe_api"></script>

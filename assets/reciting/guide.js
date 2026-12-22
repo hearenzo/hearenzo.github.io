@@ -31,9 +31,15 @@ document.querySelectorAll('[data-film-link], [data-full-link]').forEach(link => 
   link.addEventListener('click', () => pauseOthers());
 });
 
+// The link still jumps to the embedded player if the widget API is unavailable.
+document.querySelector('[data-play-full]')?.addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  fullPlayer?.play();
+});
+
 function keepSectionAcrossLanguages() {
   const section = ['#listen', '#cut-0', '#cut-1', '#full-version', '#archive'].includes(location.hash) ? location.hash : '';
-  for (const link of document.querySelectorAll('.mast [hreflang]')) link.hash = section;
+  for (const link of document.querySelectorAll('.mast [hreflang], .lang-switcher [hreflang]')) link.hash = section;
 }
 keepSectionAcrossLanguages();
 window.addEventListener('hashchange', keepSectionAcrossLanguages);
