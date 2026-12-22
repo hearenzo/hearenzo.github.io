@@ -1,0 +1,12 @@
+{% assign recording = site.data.reciting_audio %}
+{% assign track_key = recording.url | split: '/' | last %}
+{% if page.layout == 'reciting-guide' %}
+  {% assign player_options = 'visual=false&amp;color=%231d1c19&amp;show_artwork=false' %}
+  {% assign player_height = 166 %}
+{% else %}
+  {% assign player_options = 'visual=true&amp;color=%23ededed' %}
+  {% assign player_height = 300 %}
+{% endif %}
+<iframe id="full-player" width="100%" height="{{ player_height }}" loading="lazy" allow="autoplay; encrypted-media"
+  title="{% if page.lang == 'ko' %}읊는 기계 전곡 재생{% else %}Play The Reciting Machine in full{% endif %}"
+  src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/{{ recording.track | url_encode }}%3Fsecret_token%3D{{ track_key }}&amp;{{ player_options }}&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;show_playcount=false&amp;sharing=false&amp;buying=false&amp;download=false"></iframe>

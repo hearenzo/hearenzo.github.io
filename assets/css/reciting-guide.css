@@ -72,10 +72,10 @@ summary { cursor: pointer; }
 .take-note, .archive-method p { font-size:.97rem; line-height:1.65; }
 .source-credit { margin-top:.1rem; }
 .full-version { scroll-margin-top:1rem; border-top:1.5px solid var(--ink); padding:1rem 0 1.25rem; }
-.full-version h2 a { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.15rem 1rem; text-decoration:none; }
-.full-version h2 a span:first-child { text-decoration:underline; text-decoration-thickness:1px; }
-.full-version h2 small { font-size:.86rem; font-weight:400; letter-spacing:0; color:var(--muted); }
-.full-version h2 a:hover small { text-decoration:underline; }
+.full-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.15rem 1rem; margin-bottom:.65rem; }
+.full-heading h2 { margin:0; }
+.full-heading small { font-size:.86rem; color:var(--muted); }
+#full-player { display:block; width:100%; border:0; margin-bottom:1rem; }
 .archive-method details { margin-top:.8rem; }
 .method-list { margin:.1rem 0 0; padding-inline-start:1.55rem; }
 .method-list li { padding:0 0 .8rem .2rem; }

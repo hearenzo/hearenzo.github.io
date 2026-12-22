@@ -1,17 +1,22 @@
-// Keep the embedded film and the listening examples from playing over each other.
+// Keep the full track, installation film and excerpts from playing over each other.
 let filmPlayer;
-function pauseRecordings(except) {
+const fullPlayer = window.SC?.Widget?.('full-player');
+function pauseOthers(except) {
+  if (filmPlayer && except !== filmPlayer) filmPlayer.pauseVideo();
+  if (fullPlayer && except !== fullPlayer) fullPlayer.pause();
   document.querySelectorAll('audio, video').forEach((media) => {
     if (media !== except) media.pause();
   });
 }
+
+fullPlayer?.bind(SC.Widget.Events.PLAY, () => pauseOthers(fullPlayer));
 
 window.onYouTubeIframeAPIReady = () => {
   new YT.Player('film-player', {
     events: {
       onReady: ({ target }) => { filmPlayer = target; },
       onStateChange: ({ data }) => {
-        if (data === YT.PlayerState.PLAYING) pauseRecordings();
+        if (data === YT.PlayerState.PLAYING) pauseOthers(filmPlayer);
       }
     }
   });
@@ -19,15 +24,11 @@ window.onYouTubeIframeAPIReady = () => {
 
 document.addEventListener('play', (event) => {
   if (!(event.target instanceof HTMLMediaElement)) return;
-  filmPlayer?.pauseVideo();
-  pauseRecordings(event.target);
+  pauseOthers(event.target);
 }, true);
 
 document.querySelectorAll('[data-film-link], [data-full-link]').forEach(link => {
-  link.addEventListener('click', () => {
-    filmPlayer?.pauseVideo();
-    pauseRecordings();
-  });
+  link.addEventListener('click', () => pauseOthers());
 });
 
 function keepSectionAcrossLanguages() {
